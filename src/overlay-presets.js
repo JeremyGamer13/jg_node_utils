@@ -10,6 +10,16 @@ const presets = {
             path: "21.webm",
         },
     }),
+    "61": () => ({
+        name: "61",
+        short: "61",
+        description: "ts so niche",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "61.webm",
+        },
+    }),
     "blood": () => ({
         name: "blood",
         short: "blood",
@@ -18,6 +28,16 @@ const presets = {
         content: {
             speed: 1,
             path: "blood.webm",
+        },
+    }),
+    "burger": () => ({
+        name: "burger",
+        short: "burger",
+        description: "Burger. Evan Burger.",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "burger.webm",
         },
     }),
     "car": () => ({
@@ -60,6 +80,16 @@ const presets = {
             path: "dan.webm",
         },
     }),
+    "donate": () => ({
+        name: "donate",
+        short: "donate",
+        description: "thanks for the 100000000 billion bits",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "donate.webm",
+        },
+    }),
     "whatthefuckareyoudoing": () => ({
         name: "whatthefuckareyoudoing",
         short: "doing",
@@ -98,6 +128,16 @@ const presets = {
         content: {
             speed: 1,
             path: "freakbob.webm",
+        },
+    }),
+    "freegreen": () => ({
+        name: "freegreen",
+        short: "freegreen",
+        description: "This is Free Green HD.",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "freegreen.webm",
         },
     }),
     "hearts": () => ({
@@ -140,16 +180,6 @@ const presets = {
             path: "moneyrain.webm",
         },
     }),
-    "neighbor": () => ({
-        name: "neighbor",
-        short: "neighbor",
-        description: "Make sure to like and subscribe",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.2,
-            path: "neighbor.webm",
-        },
-    }),
     "plane": () => ({
         name: "plane",
         short: "plane",
@@ -168,6 +198,16 @@ const presets = {
         content: {
             speed: 1.5,
             path: "popper.webm",
+        },
+    }),
+    "quickscope": () => ({
+        name: "quickscope",
+        short: "quickscope",
+        description: "this was so tuff back in the day",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "quickscope.webm",
         },
     }),
     "rah": () => ({
@@ -190,6 +230,16 @@ const presets = {
             path: "skeleton.webm",
         },
     }),
+    "swoon": () => ({
+        name: "swoon",
+        short: "swoon",
+        description: "when it turns night time:",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "swoon.webm",
+        },
+    }),
     "thunder": () => ({
         name: "thunder",
         short: "thunder",
@@ -210,6 +260,16 @@ const presets = {
             path: "tomato.webm",
         },
     }),
+    "toolong": () => ({
+        name: "toolong",
+        short: "toolong",
+        description: "YOUR TAKING TOO LONG",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "toolong.webm",
+        },
+    }),
     "underlime": () => ({
         name: "underlime",
         short: "underlime",
@@ -228,6 +288,16 @@ const presets = {
         content: {
             speed: 1.5,
             path: "wspeed.webm",
+        },
+    }),
+    "your": () => ({
+        name: "your",
+        short: "your",
+        description: "YOUR",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "your.webm",
         },
     }),
     "glass": () => ({
@@ -268,6 +338,26 @@ const presets = {
         content: {
             speed: 1.25,
             path: "true.webm",
+        },
+    }),
+    "neighbor": () => ({
+        name: "neighbor",
+        short: "neighbor",
+        description: "Make sure to like and subscribe",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.2,
+            path: "neighbor.webm",
+        },
+    }),
+    "unneighbor": () => ({
+        name: "unneighbor",
+        short: "unneighbor",
+        description: "Make sure to not like and not subscribe",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.5,
+            path: "unneighbor.webm",
         },
     }),
     "bonnie": () => ({
@@ -501,6 +591,27 @@ const presets = {
             },
         }
     },
+    "yourlong": () => ({
+        name: "yourlong",
+        short: "yourlong",
+        description: "YOUR LONG",
+        endpoint: "/api/scene",
+        content: {
+            // assets
+            assetscreenshot: "screenshot",
+            assetvideo: "video",
+            // paths
+            pathvideo: `yourlong/yourlong.webm`,
+            // props
+            propvideo: JSON.stringify({
+                playbackRate: 1,
+                onendedend: true
+            }),
+            // style
+            stylescreenshot: JSON.stringify({ left: "-50%", width: "200%", height: "100%" }),
+            stylevideo: JSON.stringify({ width: "100%", height: "100%", objectFit: "fill" }),
+        },
+    }),
 };
 
 module.exports = presets;
