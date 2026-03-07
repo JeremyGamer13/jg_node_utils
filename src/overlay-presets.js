@@ -20,6 +20,16 @@ const presets = {
             path: "61.webm",
         },
     }),
+    "67": () => ({
+        name: "67",
+        short: "67",
+        description: "Our brains are COOKED 😭",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "67.webm",
+        },
+    }),
     "blood": () => ({
         name: "blood",
         short: "blood",
@@ -150,6 +160,16 @@ const presets = {
             path: "hearts.webm",
         },
     }),
+    "jockey": () => ({
+        name: "jockey",
+        short: "jockey",
+        description: "Chicken Jockey 🥀",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.25,
+            path: "jockey.webm",
+        },
+    }),
     "markiplier": () => ({
         name: "markiplier",
         short: "mark",
@@ -178,6 +198,26 @@ const presets = {
         content: {
             speed: 1,
             path: "moneyrain.webm",
+        },
+    }),
+    "pairofshoes": () => ({
+        name: "pairofshoes",
+        short: "shoes",
+        description: "Where's the parachute?",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "pairofshoes.webm",
+        },
+    }),
+    "holeinmyshoes": () => ({
+        name: "holeinmyshoes",
+        short: "hole",
+        description: "I have a hole in my shoes",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "holeinmyshoes.webm",
         },
     }),
     "plane": () => ({
@@ -612,6 +652,36 @@ const presets = {
             stylevideo: JSON.stringify({ width: "100%", height: "100%", objectFit: "fill" }),
         },
     }),
+    "tung": () => {
+        const style = { width: "23%", height: "100%", objectFit: "fill" };
+        const right = Math.random() > 0.5;
+        if (!right) {
+            style.left = (Math.random() * 50) + "%";
+        } else {
+            style.right = (Math.random() * 50) + "%";
+        }
+        return {
+            name: "tung",
+            short: "tung",
+            description: "Tung Tung Tung Sahur",
+            endpoint: "/api/scene",
+            content: {
+                // assets
+                assetvideo: "video",
+                // paths
+                pathvideo: `tung.webm`,
+                // props
+                propvideo: JSON.stringify({
+                    playbackRate: 1.3,
+                    onendedend: true,
+                    preservesPitch: true,
+                    volume: 1
+                }),
+                // style
+                stylevideo: JSON.stringify(style),
+            },
+        }
+    },
 };
 
 module.exports = presets;
