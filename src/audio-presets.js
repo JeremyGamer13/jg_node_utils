@@ -29,7 +29,7 @@ const presets = {
         endpoint: "/api/tts",
         content: {
             play: true,
-            speed: 1.76,
+            playspeed: 1.76,
             text: `${username} said hop on right now!`,
         },
     }),
