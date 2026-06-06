@@ -30,6 +30,66 @@ const presets = {
             path: "67.webm",
         },
     }),
+    "beam1": () => ({
+        name: "beam1",
+        short: "beam",
+        description: "dual fire beams (tuff)",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "capcut/beam/beam1.webm",
+        },
+    }),
+    "beam2": () => ({
+        name: "beam2",
+        short: "beam2",
+        description: "beam explosion (extra tuff",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "capcut/beam/beam2.webm",
+        },
+    }),
+    "beam3": () => ({
+        name: "beam3",
+        short: "beam3",
+        description: "dual pink lasers that converge (cute tuff)",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.5,
+            path: "capcut/beam/beam3.webm",
+        },
+    }),
+    "beam4": () => ({
+        name: "beam4",
+        short: "beam4",
+        description: "dual fire beams that rotate (elite tuff)",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "capcut/beam/beam4.webm",
+        },
+    }),
+    "beam5": () => ({
+        name: "beam5",
+        short: "beam5",
+        description: "dual PINK fire beams that rotate (cute tuff again)",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "capcut/beam/beam5.webm",
+        },
+    }),
+    "beam6": () => ({
+        name: "beam6",
+        short: "beam6",
+        description: "center laser that slices left to right (omega tuff)",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "capcut/beam/beam6.webm",
+        },
+    }),
     "blood": () => ({
         name: "blood",
         short: "blood",
@@ -78,6 +138,26 @@ const presets = {
         content: {
             speed: 1,
             path: "cooltransition.webm",
+        },
+    }),
+    "correct": () => ({
+        name: "correct",
+        short: "correct",
+        description: "Yes!",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "correct.webm",
+        },
+    }),
+    "incorrect": () => ({
+        name: "incorrect",
+        short: "incorrect",
+        description: "Not Yes!",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "incorrect.webm",
         },
     }),
     "dan": () => ({
@@ -170,6 +250,46 @@ const presets = {
             path: "jockey.webm",
         },
     }),
+    "lightning": () => ({
+        name: "lightning",
+        short: "lightning",
+        description: "aaah lighting sotorm",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "capcut/lightning.webm",
+        },
+    }),
+    "lowtiergod": () => ({
+        name: "lowtiergod",
+        short: "ltg",
+        description: "you should be very kind to yourself, NOW!",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.25,
+            path: "thunder.webm",
+        },
+    }),
+    "lostmedia": () => ({
+        name: "lostmedia",
+        short: "lost",
+        description: "You Found Lost Media!",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "lostmedia.webm",
+        },
+    }),
+    "problematicmedia": () => ({
+        name: "problematicmedia",
+        short: "problematic",
+        description: "It's PROBLEMATIC MEDIA...",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "problematicmedia.webm",
+        },
+    }),
     "markiplier": () => ({
         name: "markiplier",
         short: "mark",
@@ -260,10 +380,20 @@ const presets = {
             path: "eyeofrah.webm",
         },
     }),
+    "shockwave": () => ({
+        name: "shockwave",
+        short: "shockwave",
+        description: "boosh",
+        endpoint: "/api/video",
+        content: {
+            speed: 2,
+            path: "capcut/shockwave.webm",
+        },
+    }),
     "skeleton": () => ({
         name: "skeleton",
         short: "skeleton",
-        description: "what was that?",
+        description: "did you see that?",
         endpoint: "/api/video",
         content: {
             speed: 1.65,
@@ -278,16 +408,6 @@ const presets = {
         content: {
             speed: 1,
             path: "swoon.webm",
-        },
-    }),
-    "thunder": () => ({
-        name: "thunder",
-        short: "thunder",
-        description: "oo very evil",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.25,
-            path: "thunder.webm",
         },
     }),
     "tomato": () => ({
@@ -318,6 +438,16 @@ const presets = {
         content: {
             speed: 1,
             path: "underlime.webm",
+        },
+    }),
+    "wand": () => ({
+        name: "wand",
+        short: "wand",
+        description: "ooom agic",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.55,
+            path: "capcut/wand.webm",
         },
     }),
     "wspeed": () => ({
@@ -398,6 +528,16 @@ const presets = {
         content: {
             speed: 1.5,
             path: "unneighbor.webm",
+        },
+    }),
+    "yourneighbor": () => ({
+        name: "yourneighbor",
+        short: "yourneighbor",
+        description: "HELLO! I'm your neighbor, GOODBYE! I'll see you later,",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "yourneighbor.webm",
         },
     }),
     "bonnie": () => ({
