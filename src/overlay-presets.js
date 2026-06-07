@@ -202,6 +202,16 @@ const presets = {
             path: "elephant.webm",
         },
     }),
+    "excusemesir": () => ({
+        name: "excusemesir",
+        short: "excusemesir",
+        description: "there must be someone you've confused me for",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "excusemesir.webm",
+        },
+    }),
     "explode": () => ({
         name: "explode",
         short: "explode",
@@ -662,6 +672,75 @@ const presets = {
     }),
 
     // scenes
+    "coinflip": () => {
+        // NOTE: randomInt max is not inclusive
+        const isHeads = crypto.randomInt(1, 2 + 1) === 1;
+        const containerStyle = { width: "25%", height: "45%", bottom: "0%", right: "0%" };
+        return {
+            name: "coinflip",
+            short: "coinflip",
+            description: "a fair 2-sided coinflip",
+            endpoint: "/api/scene",
+            content: {
+                // assets
+                // NOTE: There is no `wait` event, so we make a buffer dice6 but sped up so it ends early and we can use that to show the coin result
+                assetcontainer1: "object",
+                assetcontainer2: "object",
+                assetvideo: "video",
+                assetaudio: "audio",
+                assettext: "text",
+                assetbuffer: "video",
+                // paths
+                pathvideo: `coinflip/coinflip_${isHeads ? "heads" : "tails"}.webm`,
+                pathaudio: `coinflip/flip.wav`,
+                pathbuffer: `dice/dice6.webm`,
+                // content
+                contcontainer1: "video",
+                contcontainer2: "text",
+                conttext: isHeads ? "Heads" : "Tails",
+                // props
+                propvideo: JSON.stringify({
+                    playbackRate: 1.3,
+                    onendedend: true
+                }),
+                propaudio: JSON.stringify({
+                    playbackRate: 1,
+                    volume: 0.5,
+                    onendeddestroy: "audio"
+                }),
+                proptext: JSON.stringify({
+                    onloadhide: "text",
+                }),
+                propbuffer: JSON.stringify({
+                    playbackRate: 2.7,
+                    onendedshow: "text"
+                }),
+                // style
+                stylecontainer1: JSON.stringify(containerStyle),
+                stylecontainer2: JSON.stringify(containerStyle),
+                stylevideo: JSON.stringify({
+                    width: "100%",
+                    height: "100%",
+                    left: "0%",
+                    top: "0%",
+                    objectFit: "fill",
+                }),
+                stylebuffer: JSON.stringify({ display: "none" }),
+                styletext: JSON.stringify({
+                    width: "50%",
+                    height: "calc(64px + 16px)",
+                    left: "calc(50% - (50% / 2))",
+                    top: "calc(75% - 48px)",
+                    boxShadow: "0px 0px 16px black",
+                    backgroundColor: "#00000099",
+                    color: "white",
+                    textAlign: "center",
+                    fontSize: "64px",
+                    fontWeight: "bold"
+                }),
+            },
+        }
+    },
     "dice6": () => {
         // NOTE: randomInt max is not inclusive
         const randomNum = crypto.randomInt(1, 6 + 1);
@@ -800,7 +879,235 @@ const presets = {
             },
         }
     },
-
+    "canny": () => {
+        const stages = [
+            "stage1",
+            "stage2",
+            "stage3",
+            "stage4",
+            "stage5",
+            "stage6",
+            "stage7",
+            "stage8",
+        ];
+        const stage = stages[Math.round(Math.random() * (stages.length - 1))];
+        const ssStyle = { top: "20%", left: "30%", width: "70%", height: "80%" };
+        return {
+            name: "canny",
+            short: "canny",
+            description: "POV: Your computer has Garry's Mod installed",
+            endpoint: "/api/scene",
+            content: {
+                // assets
+                assetsound: "audio",
+                assetpov: "image",
+                assetface: "image",
+                assetscreenshot: "screenshot",
+                // paths
+                pathsound: `canny/${stage}.mp3`,
+                pathpov: `pov.png`,
+                pathface: `canny/${stage}.png`,
+                // props
+                propsound: JSON.stringify({
+                    playbackRate: 1.2,
+                    onendedend: true,
+                    preservesPitch: true
+                }),
+                // style
+                stylepov: JSON.stringify({ width: "100%", height: "20%" }),
+                styleface: JSON.stringify({ top: "20%", width: "30%", height: "80%" }),
+                stylescreenshot: JSON.stringify(ssStyle),
+            },
+        }
+    },
+    "uncanny": () => {
+        const stages = [
+            "stage1",
+            "stage2",
+            "stage3",
+            "stage4",
+        ];
+        const stage = stages[Math.round(Math.random() * (stages.length - 1))];
+        const ssStyle = { top: "20%", left: "30%", width: "70%", height: "80%" };
+        if (stage === "stage3") {
+            ssStyle.filter = "sepia(50%) contrast(150%)";
+        }
+        if (stage === "stage4") {
+            ssStyle.filter = "sepia(70%) brightness(70%) contrast(200%)";
+        }
+        return {
+            name: "uncanny",
+            short: "uncanny",
+            description: "POV: Your computer has virus",
+            endpoint: "/api/scene",
+            content: {
+                // assets
+                assetsound: "audio",
+                assetpov: "image",
+                assetface: "image",
+                assetscreenshot: "screenshot",
+                // paths
+                pathsound: `uncanny/${stage}.mp3`,
+                pathpov: `pov.png`,
+                pathface: `uncanny/${stage}.png`,
+                // props
+                propsound: JSON.stringify({
+                    playbackRate: 1.2,
+                    onendedend: true,
+                    preservesPitch: true
+                }),
+                // style
+                stylepov: JSON.stringify({ width: "100%", height: "20%" }),
+                styleface: JSON.stringify({ top: "20%", width: "30%", height: "80%" }),
+                stylescreenshot: JSON.stringify(ssStyle),
+            },
+        }
+    },
+    "loopingtherooms": () => {
+        const style = { width: "23%", height: "100%", objectFit: "fill" };
+        const right = Math.random() > 0.5;
+        if (!right) {
+            style.left = (Math.random() * 50) + "%";
+        } else {
+            style.right = (Math.random() * 50) + "%";
+        }
+        return {
+            name: "loopingtherooms",
+            short: "looping",
+            description: "looping looping looping looping looping all the rooms",
+            endpoint: "/api/scene",
+            content: {
+                // assets
+                assetscreenshot01: "screenshot",
+                assetscreenshot02: "screenshot",
+                assetscreenshot03: "screenshot",
+                assetscreenshot04: "screenshot",
+                assetscreenshot05: "screenshot",
+                assetscreenshot06: "screenshot",
+                assetscreenshot07: "screenshot",
+                assetscreenshot08: "screenshot",
+                assetscreenshot09: "screenshot",
+                assetscreenshot10: "screenshot",
+                assetscreenshot11: "screenshot",
+                assetscreenshot12: "screenshot",
+                assetscreenshot13: "screenshot",
+                assetscreenshot14: "screenshot",
+                assetscreenshot15: "screenshot",
+                assetscreenshot16: "screenshot",
+                assetaudio: "audio",
+                assetbufferst: "audio",
+                assetbuffer01: "audio",
+                assetbuffer02: "audio",
+                assetbuffer03: "audio",
+                assetbuffer04: "audio",
+                assetbuffer05: "audio",
+                assetbuffer06: "audio",
+                assetbuffer07: "audio",
+                assetbuffer08: "audio",
+                assetbuffer09: "audio",
+                assetbuffer10: "audio",
+                assetbuffer11: "audio",
+                assetbuffer12: "audio",
+                assetbuffer13: "audio",
+                assetbuffer14: "audio",
+                assetbuffer15: "audio",
+                assetbuffer16: "audio",
+                // paths
+                pathaudio:    "loopingtherooms/music.ogg",
+                pathbufferst: "loopingtherooms/beat.ogg",
+                pathbuffer01: "loopingtherooms/beat.ogg",
+                pathbuffer02: "loopingtherooms/beat.ogg",
+                pathbuffer03: "loopingtherooms/beat.ogg",
+                pathbuffer04: "loopingtherooms/beat.ogg",
+                pathbuffer05: "loopingtherooms/beat.ogg",
+                pathbuffer06: "loopingtherooms/beat.ogg",
+                pathbuffer07: "loopingtherooms/beat.ogg",
+                pathbuffer08: "loopingtherooms/beat.ogg",
+                pathbuffer09: "loopingtherooms/beat.ogg",
+                pathbuffer10: "loopingtherooms/beat.ogg",
+                pathbuffer11: "loopingtherooms/beat.ogg",
+                pathbuffer12: "loopingtherooms/beat.ogg",
+                pathbuffer13: "loopingtherooms/beat.ogg",
+                pathbuffer14: "loopingtherooms/beat.ogg",
+                pathbuffer15: "loopingtherooms/beat.ogg",
+                pathbuffer16: "loopingtherooms/beat.ogg",
+                // props
+                propaudio: JSON.stringify({
+                    playbackRate: 1,
+                    volume: 0.3,
+                    onendedend: true
+                }),
+                propbufferst: JSON.stringify({                     preload: true, autoplay: true , paused: false, onendedshow: "screenshot01", onendedunpause: "buffer01" }),
+                propbuffer01: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot02", onendedunpause: "buffer02" }),
+                propbuffer02: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot03", onendedunpause: "buffer03" }),
+                propbuffer03: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot04", onendedunpause: "buffer04" }),
+                propbuffer04: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot05", onendedunpause: "buffer05" }),
+                propbuffer05: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot06", onendedunpause: "buffer06" }),
+                propbuffer06: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot07", onendedunpause: "buffer07" }),
+                propbuffer07: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot08", onendedunpause: "buffer08" }),
+                propbuffer08: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot09", onendedunpause: "buffer09" }),
+                propbuffer09: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot10", onendedunpause: "buffer10" }),
+                propbuffer10: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot11", onendedunpause: "buffer11" }),
+                propbuffer11: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot12", onendedunpause: "buffer12" }),
+                propbuffer12: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot13", onendedunpause: "buffer13" }),
+                propbuffer13: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot14", onendedunpause: "buffer14" }),
+                propbuffer14: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot15", onendedunpause: "buffer15" }),
+                propbuffer15: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true , onendedshow: "screenshot16", onendedunpause: "buffer16" }),
+                propbuffer16: JSON.stringify({ playbackRate: 1.06, preload: true, autoplay: false, paused: true                                                           }),
+                // style
+                stylescreenshot01: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 0) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${ 1 - 1})` }),
+                stylescreenshot02: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 0) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${ 2 - 1})` }),
+                stylescreenshot03: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 0) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${ 3 - 1})` }),
+                stylescreenshot04: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 0) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${ 4 - 1})` }),
+                stylescreenshot05: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 4) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${ 5 - 1})` }),
+                stylescreenshot06: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 4) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${ 6 - 1})` }),
+                stylescreenshot07: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 4) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${ 7 - 1})` }),
+                stylescreenshot08: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 4) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${ 8 - 1})` }),
+                stylescreenshot09: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 8) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${ 9 - 1})` }),
+                stylescreenshot10: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 8) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${10 - 1})` }),
+                stylescreenshot11: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 8) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${11 - 1})` }),
+                stylescreenshot12: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${( 8) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${12 - 1})` }),
+                stylescreenshot13: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${(16) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${13 - 1})` }),
+                stylescreenshot14: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${(16) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${14 - 1})` }),
+                stylescreenshot15: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${(16) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${15 - 1})` }),
+                stylescreenshot16: JSON.stringify({ display: "none", objectFit: "none", objectPosition: `${(16) * (100 / 16)}% 0%`, width: "calc(100% / 16)", height: "100%", top: "0%", left: `calc((100% / 16) * ${16 - 1})` }),
+            },
+        }
+    },
+    "subwaysurfers": () => {
+        const videos = [
+            "subwaysurfer1",
+            "subwaysurfer2",
+            "subwaysurfer3",
+            "subwaysurfer4",
+        ];
+        const video = videos[Math.round(Math.random() * (videos.length - 1))] + ".mp4";
+        const style = { width: "20%", height: "100%", objectFit: "fill" };
+        if (Math.random() > 0.5) {
+            style.right = "0";
+        }
+        return {
+            name: "subwaysurfers",
+            short: "subway",
+            description: "bro cant pay attention to the video or what",
+            endpoint: "/api/scene",
+            content: {
+                // assets
+                assetvideo: "video",
+                // paths
+                pathvideo: `subwaysurfer/${video}`,
+                // props
+                propvideo: JSON.stringify({
+                    playbackRate: 1.2,
+                    onendedend: true,
+                    preservesPitch: true,
+                    volume: 0.5
+                }),
+                // style
+                stylevideo: JSON.stringify(style),
+            },
+        }
+    },
     "tuff": () => {
         const tuffImages = [
             "skull1",
@@ -854,145 +1161,6 @@ const presets = {
             },
         }
     },
-    "subwaysurfers": () => {
-        const videos = [
-            "subwaysurfer1",
-            "subwaysurfer2",
-            "subwaysurfer3",
-            "subwaysurfer4",
-        ];
-        const video = videos[Math.round(Math.random() * (videos.length - 1))] + ".mp4";
-        const style = { width: "20%", height: "100%", objectFit: "fill" };
-        if (Math.random() > 0.5) {
-            style.right = "0";
-        }
-        return {
-            name: "subwaysurfers",
-            short: "subway",
-            description: "bro cant pay attention to the video or what",
-            endpoint: "/api/scene",
-            content: {
-                // assets
-                assetvideo: "video",
-                // paths
-                pathvideo: `subwaysurfer/${video}`,
-                // props
-                propvideo: JSON.stringify({
-                    playbackRate: 1.2,
-                    onendedend: true,
-                    preservesPitch: true,
-                    volume: 0.5
-                }),
-                // style
-                stylevideo: JSON.stringify(style),
-            },
-        }
-    },
-    "uncanny": () => {
-        const stages = [
-            "stage1",
-            "stage2",
-            "stage3",
-            "stage4",
-        ];
-        const stage = stages[Math.round(Math.random() * (stages.length - 1))];
-        const ssStyle = { top: "20%", left: "30%", width: "70%", height: "80%" };
-        if (stage === "stage3") {
-            ssStyle.filter = "sepia(50%) contrast(150%)";
-        }
-        if (stage === "stage4") {
-            ssStyle.filter = "sepia(70%) brightness(70%) contrast(200%)";
-        }
-        return {
-            name: "uncanny",
-            short: "uncanny",
-            description: "POV: Your computer has virus",
-            endpoint: "/api/scene",
-            content: {
-                // assets
-                assetsound: "audio",
-                assetpov: "image",
-                assetface: "image",
-                assetscreenshot: "screenshot",
-                // paths
-                pathsound: `uncanny/${stage}.mp3`,
-                pathpov: `pov.png`,
-                pathface: `uncanny/${stage}.png`,
-                // props
-                propsound: JSON.stringify({
-                    playbackRate: 1.2,
-                    onendedend: true,
-                    preservesPitch: true
-                }),
-                // style
-                stylepov: JSON.stringify({ width: "100%", height: "20%" }),
-                styleface: JSON.stringify({ top: "20%", width: "30%", height: "80%" }),
-                stylescreenshot: JSON.stringify(ssStyle),
-            },
-        }
-    },
-    "canny": () => {
-        const stages = [
-            "stage1",
-            "stage2",
-            "stage3",
-            "stage4",
-            "stage5",
-            "stage6",
-            "stage7",
-            "stage8",
-        ];
-        const stage = stages[Math.round(Math.random() * (stages.length - 1))];
-        const ssStyle = { top: "20%", left: "30%", width: "70%", height: "80%" };
-        return {
-            name: "canny",
-            short: "canny",
-            description: "POV: Your computer has Garry's Mod installed",
-            endpoint: "/api/scene",
-            content: {
-                // assets
-                assetsound: "audio",
-                assetpov: "image",
-                assetface: "image",
-                assetscreenshot: "screenshot",
-                // paths
-                pathsound: `canny/${stage}.mp3`,
-                pathpov: `pov.png`,
-                pathface: `canny/${stage}.png`,
-                // props
-                propsound: JSON.stringify({
-                    playbackRate: 1.2,
-                    onendedend: true,
-                    preservesPitch: true
-                }),
-                // style
-                stylepov: JSON.stringify({ width: "100%", height: "20%" }),
-                styleface: JSON.stringify({ top: "20%", width: "30%", height: "80%" }),
-                stylescreenshot: JSON.stringify(ssStyle),
-            },
-        }
-    },
-    "yourlong": () => ({
-        name: "yourlong",
-        short: "yourlong",
-        description: "YOUR LONG",
-        endpoint: "/api/scene",
-        content: {
-            // assets
-            assetscreenshot: "screenshot",
-            assetvideo: "video",
-            // paths
-            pathvideo: `yourlong/yourlong.webm`,
-            // props
-            propvideo: JSON.stringify({
-                playbackRate: 1,
-                onendedend: true
-            }),
-            // style
-            stylescreenshot: JSON.stringify({ left: "-50%", width: "200%", height: "100%" }),
-            stylevideo: JSON.stringify({ width: "100%", height: "100%", objectFit: "fill" }),
-        },
-    }),
     "tung": () => {
         const style = { width: "23%", height: "100%", objectFit: "fill" };
         const right = Math.random() > 0.5;
@@ -1023,6 +1191,27 @@ const presets = {
             },
         }
     },
+    "yourlong": () => ({
+        name: "yourlong",
+        short: "yourlong",
+        description: "YOUR LONG",
+        endpoint: "/api/scene",
+        content: {
+            // assets
+            assetscreenshot: "screenshot",
+            assetvideo: "video",
+            // paths
+            pathvideo: `yourlong/yourlong.webm`,
+            // props
+            propvideo: JSON.stringify({
+                playbackRate: 1,
+                onendedend: true
+            }),
+            // style
+            stylescreenshot: JSON.stringify({ left: "-50%", width: "200%", height: "100%" }),
+            stylevideo: JSON.stringify({ width: "100%", height: "100%", objectFit: "fill" }),
+        },
+    }),
 };
 
 module.exports = presets;
