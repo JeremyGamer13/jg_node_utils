@@ -1,3 +1,5 @@
+const crypto = require("node:crypto");
+
 const presets = {
     // videos
     "21": () => ({
@@ -240,6 +242,16 @@ const presets = {
             path: "hearts.webm",
         },
     }),
+    "jackpot": () => ({
+        name: "jackpot",
+        short: "jackpot",
+        description: "hold up! wait! i just hit the jackpoooooooooot!",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "jackpot.webm",
+        },
+    }),
     "jockey": () => ({
         name: "jockey",
         short: "jockey",
@@ -288,6 +300,16 @@ const presets = {
         content: {
             speed: 1,
             path: "problematicmedia.webm",
+        },
+    }),
+    "malwarebytes": () => ({
+        name: "malwarebytes",
+        short: "malwarebytes",
+        description: "yo you got new downloads bro",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "malwarebytes.webm",
         },
     }),
     "markiplier": () => ({
@@ -380,6 +402,26 @@ const presets = {
             path: "eyeofrah.webm",
         },
     }),
+    "rahh": () => ({
+        name: "rahh",
+        short: "rahh",
+        description: "RAAAAHHH ⚔️🛡️",
+        endpoint: "/api/video",
+        content: {
+            speed: 2,
+            path: "rahh.webm",
+        },
+    }),
+    "roach": () => ({
+        name: "roach",
+        short: "roach",
+        description: "weeew",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "roach.webm",
+        },
+    }),
     "shockwave": () => ({
         name: "shockwave",
         short: "shockwave",
@@ -400,6 +442,16 @@ const presets = {
             path: "skeleton.webm",
         },
     }),
+    "speedkai": () => ({
+        name: "speedkai",
+        short: "speedkai",
+        description: "multimillionaires btw",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "speedkai.webm",
+        },
+    }),
     "swoon": () => ({
         name: "swoon",
         short: "swoon",
@@ -408,6 +460,16 @@ const presets = {
         content: {
             speed: 1,
             path: "swoon.webm",
+        },
+    }),
+    "ted2": () => ({
+        name: "ted2",
+        short: "ted2",
+        description: "NOW YOU'RE NEVER GONNA POOP AGAIN",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "ted2.webm",
         },
     }),
     "tomato": () => ({
@@ -600,6 +662,143 @@ const presets = {
     }),
 
     // scenes
+    "dice6": () => {
+        const randomNum = crypto.randomInt(1, 6);
+        const containerStyle = { width: "45%", height: "45%", bottom: "0%", right: "0%" };
+        return {
+            name: "dice6",
+            short: "d6",
+            description: "a fair 6-sided die",
+            endpoint: "/api/scene",
+            content: {
+                // assets
+                // NOTE: There is no `wait` event, so we make a buffer dice6 but sped up so it ends early and we can use that to show the dice value
+                assetcontainer1: "object",
+                assetcontainer2: "object",
+                assetvideo: "video",
+                assetaudio: "audio",
+                assettext: "text",
+                assetbuffer: "video",
+                // paths
+                pathvideo: `dice/dice6.webm`,
+                pathaudio: `dice/roll.wav`,
+                pathbuffer: `dice/dice6.webm`,
+                // content
+                contcontainer1: "video",
+                contcontainer2: "text",
+                conttext: String(randomNum),
+                // props
+                propvideo: JSON.stringify({
+                    playbackRate: 1.3,
+                    onendedend: true
+                }),
+                propaudio: JSON.stringify({
+                    playbackRate: 1,
+                    volume: 0.5,
+                    onendeddestroy: "audio"
+                }),
+                proptext: JSON.stringify({
+                    onloadhide: "text",
+                }),
+                propbuffer: JSON.stringify({
+                    playbackRate: 3,
+                    onendedshow: "text"
+                }),
+                // style
+                stylecontainer1: JSON.stringify(containerStyle),
+                stylecontainer2: JSON.stringify(containerStyle),
+                stylevideo: JSON.stringify({
+                    width: "100%",
+                    height: "100%",
+                    left: "0%",
+                    top: "0%",
+                    objectFit: "fill",
+                }),
+                stylebuffer: JSON.stringify({ display: "none" }),
+                styletext: JSON.stringify({
+                    width: "20%",
+                    height: "calc(96px + 32px)",
+                    left: "calc(50% - (20% / 2))",
+                    top: "calc(50% - 48px)",
+                    boxShadow: "0px 0px 16px black",
+                    backgroundColor: "#00000099",
+                    color: "white",
+                    textAlign: "center",
+                    fontSize: "96px",
+                    fontWeight: "bold"
+                }),
+            },
+        }
+    },
+    "dice20": () => {
+        const randomNum = crypto.randomInt(1, 20);
+        const containerStyle = { width: "45%", height: "45%", bottom: "0%", right: "0%" };
+        return {
+            name: "dice20",
+            short: "d20",
+            description: "a fair 20-sided die to get som nat-20s on",
+            endpoint: "/api/scene",
+            content: {
+                // assets
+                // NOTE: There is no `wait` event, so we make a buffer dice6 but sped up so it ends early and we can use that to show the dice value
+                assetcontainer1: "object",
+                assetcontainer2: "object",
+                assetvideo: "video",
+                assetaudio: "audio",
+                assettext: "text",
+                assetbuffer: "video",
+                // paths
+                pathvideo: `dice/dice20.webm`,
+                pathaudio: `dice/roll.wav`,
+                pathbuffer: `dice/dice6.webm`,
+                // content
+                contcontainer1: "video",
+                contcontainer2: "text",
+                conttext: String(randomNum),
+                // props
+                propvideo: JSON.stringify({
+                    playbackRate: 1.3,
+                    onendedend: true
+                }),
+                propaudio: JSON.stringify({
+                    playbackRate: 1,
+                    volume: 0.5,
+                    onendeddestroy: "audio"
+                }),
+                proptext: JSON.stringify({
+                    onloadhide: "text",
+                }),
+                propbuffer: JSON.stringify({
+                    playbackRate: 3,
+                    onendedshow: "text"
+                }),
+                // style
+                stylecontainer1: JSON.stringify(containerStyle),
+                stylecontainer2: JSON.stringify(containerStyle),
+                stylevideo: JSON.stringify({
+                    width: "100%",
+                    height: "100%",
+                    left: "0%",
+                    top: "0%",
+                    objectFit: "fill",
+                }),
+                stylebuffer: JSON.stringify({ display: "none" }),
+                styletext: JSON.stringify({
+                    width: "20%",
+                    height: "calc(96px + 32px)",
+                    left: "calc(50% - (20% / 2))",
+                    top: "calc(50% - 48px)",
+                    boxShadow: "0px 0px 16px black",
+                    backgroundColor: "#00000099",
+                    color: "white",
+                    textAlign: "center",
+                    fontSize: "96px",
+                    fontWeight: "bold"
+                }),
+            },
+        }
+    },
+
     "tuff": () => {
         const tuffImages = [
             "skull1",
