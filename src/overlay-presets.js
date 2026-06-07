@@ -663,7 +663,8 @@ const presets = {
 
     // scenes
     "dice6": () => {
-        const randomNum = crypto.randomInt(1, 6);
+        // NOTE: randomInt max is not inclusive
+        const randomNum = crypto.randomInt(1, 6 + 1);
         const containerStyle = { width: "45%", height: "45%", bottom: "0%", right: "0%" };
         return {
             name: "dice6",
@@ -731,7 +732,8 @@ const presets = {
         }
     },
     "dice20": () => {
-        const randomNum = crypto.randomInt(1, 20);
+        // NOTE: randomInt max is not inclusive
+        const randomNum = crypto.randomInt(1, 20 + 1);
         const containerStyle = { width: "45%", height: "45%", bottom: "0%", right: "0%" };
         return {
             name: "dice20",
