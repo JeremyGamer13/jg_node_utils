@@ -102,6 +102,46 @@ const presets = {
             path: "blood.webm",
         },
     }),
+    "bonnie": () => ({
+        name: "bonnie",
+        short: "bonnie",
+        description: "spooky man",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.4,
+            path: "bonnie.webm",
+        },
+    }),
+    "foxy": () => ({
+        name: "foxy",
+        short: "foxy",
+        description: "rrahahh",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.4,
+            path: "foxy.webm",
+        },
+    }),
+    "goldenfreddy": () => ({
+        name: "goldenfreddy",
+        short: "gfreddy",
+        description: "wass that the bite of 87",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.4,
+            path: "gfreddy.webm",
+        },
+    }),
+    "puppet": () => ({
+        name: "puppet",
+        short: "puppet",
+        description: "wind the music box bitch",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.4,
+            path: "puppet.webm",
+        },
+    }),
     "burger": () => ({
         name: "burger",
         short: "burger",
@@ -120,6 +160,56 @@ const presets = {
         content: {
             speed: 1.5,
             path: "carcrash.webm",
+        },
+    }),
+    "cinema": () => ({
+        name: "cinema",
+        short: "cinema",
+        description: "ABSOLUTE CINEMA",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.25,
+            path: "cinema.webm",
+        },
+    }),
+    "friendinsideme": () => ({
+        name: "friendinsideme",
+        short: "friend",
+        description: "you have alerted the friend",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "friendinsideme.webm",
+        },
+    }),
+    "lowtiergod": () => ({
+        name: "lowtiergod",
+        short: "ltg",
+        description: "you should be very kind to yourself, NOW!",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.25,
+            path: "thunder.webm",
+        },
+    }),
+    "true": () => ({
+        name: "true",
+        short: "true",
+        description: "True...",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.25,
+            path: "true.webm",
+        },
+    }),
+    "cityboy": () => ({
+        name: "cityboy",
+        short: "cityboy",
+        description: "we can just forget this was a trend",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "cityboy.webm",
         },
     }),
     "coins": () => ({
@@ -182,16 +272,6 @@ const presets = {
             path: "donate.webm",
         },
     }),
-    "whatthefuckareyoudoing": () => ({
-        name: "whatthefuckareyoudoing",
-        short: "doing",
-        description: "what the fuck are you doing",
-        endpoint: "/api/video",
-        content: {
-            speed: 1,
-            path: "whatthefuckareyoudoing.webm",
-        },
-    }),
     "elephant": () => ({
         name: "elephant",
         short: "elephant",
@@ -242,6 +322,26 @@ const presets = {
             path: "freegreen.webm",
         },
     }),
+    "glass": () => ({
+        name: "glass",
+        short: "glass",
+        description: "man im gonna break my monitor i swear!",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "glass.webm",
+        },
+    }),
+    "glassfullscreen": () => ({
+        name: "glassfullscreen",
+        short: "glassfull",
+        description: "fard",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "glassfull.webm",
+        },
+    }),
     "hearts": () => ({
         name: "hearts",
         short: "hearts",
@@ -280,16 +380,6 @@ const presets = {
         content: {
             speed: 1,
             path: "capcut/lightning.webm",
-        },
-    }),
-    "lowtiergod": () => ({
-        name: "lowtiergod",
-        short: "ltg",
-        description: "you should be very kind to yourself, NOW!",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.25,
-            path: "thunder.webm",
         },
     }),
     "lostmedia": () => ({
@@ -350,6 +440,66 @@ const presets = {
         content: {
             speed: 1,
             path: "moneyrain.webm",
+        },
+    }),
+    "neighbor": () => ({
+        name: "neighbor",
+        short: "neighbor",
+        description: "Make sure to like and subscribe",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.2,
+            path: "neighbor.webm",
+        },
+    }),
+    "unneighbor": () => ({
+        name: "unneighbor",
+        short: "unneighbor",
+        description: "Make sure to not like and not subscribe",
+        endpoint: "/api/video",
+        content: {
+            speed: 1.5,
+            path: "unneighbor.webm",
+        },
+    }),
+    "yourneighbor": () => ({
+        name: "yourneighbor",
+        short: "yourneighbor",
+        description: "HELLO! I'm your neighbor, GOODBYE! I'll see you later,",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "yourneighbor.webm",
+        },
+    }),
+    "objection": () => ({
+        name: "objection",
+        short: "objection",
+        description: "your honor, how could it have been a hate crime if he was enjoying it",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "objection.webm",
+        },
+    }),
+    "holdit": () => ({
+        name: "holdit",
+        short: "holdit",
+        description: "hold it now",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "holdit.webm",
+        },
+    }),
+    "takethat": () => ({
+        name: "takethat",
+        short: "takethat",
+        description: "insert funny comment here",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "takethat.webm",
         },
     }),
     "pairofshoes": () => ({
@@ -452,6 +602,16 @@ const presets = {
             path: "skeleton.webm",
         },
     }),
+    "spamton": () => ({
+        name: "spamton",
+        short: "spamton",
+        description: "HEY KRIS IM [[Marketing]] ON THE @!#$ DESKTOP!!",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "spamton.webm",
+        },
+    }),
     "speedkai": () => ({
         name: "speedkai",
         short: "speedkai",
@@ -502,6 +662,16 @@ const presets = {
             path: "toolong.webm",
         },
     }),
+    "your": () => ({
+        name: "your",
+        short: "your",
+        description: "YOUR",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "your.webm",
+        },
+    }),
     "underlime": () => ({
         name: "underlime",
         short: "underlime",
@@ -522,6 +692,16 @@ const presets = {
             path: "capcut/wand.webm",
         },
     }),
+    "whatthefuckareyoudoing": () => ({
+        name: "whatthefuckareyoudoing",
+        short: "doing",
+        description: "what the fuck are you doing",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "whatthefuckareyoudoing.webm",
+        },
+    }),
     "wspeed": () => ({
         name: "wspeed",
         short: "wspeed",
@@ -530,126 +710,6 @@ const presets = {
         content: {
             speed: 1.5,
             path: "wspeed.webm",
-        },
-    }),
-    "your": () => ({
-        name: "your",
-        short: "your",
-        description: "YOUR",
-        endpoint: "/api/video",
-        content: {
-            speed: 1,
-            path: "your.webm",
-        },
-    }),
-    "glass": () => ({
-        name: "glass",
-        short: "glass",
-        description: "man im gonna break my monitor i swear!",
-        endpoint: "/api/video",
-        content: {
-            speed: 1,
-            path: "glass.webm",
-        },
-    }),
-    "glassfullscreen": () => ({
-        name: "glassfullscreen",
-        short: "glassfull",
-        description: "fard",
-        endpoint: "/api/video",
-        content: {
-            speed: 1,
-            path: "glassfull.webm",
-        },
-    }),
-    "cinema": () => ({
-        name: "cinema",
-        short: "cinema",
-        description: "ABSOLUTE CINEMA",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.25,
-            path: "cinema.webm",
-        },
-    }),
-    "true": () => ({
-        name: "true",
-        short: "true",
-        description: "True...",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.25,
-            path: "true.webm",
-        },
-    }),
-    "neighbor": () => ({
-        name: "neighbor",
-        short: "neighbor",
-        description: "Make sure to like and subscribe",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.2,
-            path: "neighbor.webm",
-        },
-    }),
-    "unneighbor": () => ({
-        name: "unneighbor",
-        short: "unneighbor",
-        description: "Make sure to not like and not subscribe",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.5,
-            path: "unneighbor.webm",
-        },
-    }),
-    "yourneighbor": () => ({
-        name: "yourneighbor",
-        short: "yourneighbor",
-        description: "HELLO! I'm your neighbor, GOODBYE! I'll see you later,",
-        endpoint: "/api/video",
-        content: {
-            speed: 1,
-            path: "yourneighbor.webm",
-        },
-    }),
-    "bonnie": () => ({
-        name: "bonnie",
-        short: "bonnie",
-        description: "spooky man",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.4,
-            path: "bonnie.webm",
-        },
-    }),
-    "foxy": () => ({
-        name: "foxy",
-        short: "foxy",
-        description: "rrahahh",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.4,
-            path: "foxy.webm",
-        },
-    }),
-    "goldenfreddy": () => ({
-        name: "goldenfreddy",
-        short: "gfreddy",
-        description: "wass that the bite of 87",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.4,
-            path: "gfreddy.webm",
-        },
-    }),
-    "puppet": () => ({
-        name: "puppet",
-        short: "puppet",
-        description: "wind the music box bitch",
-        endpoint: "/api/video",
-        content: {
-            speed: 1.4,
-            path: "puppet.webm",
         },
     }),
 
@@ -963,6 +1023,27 @@ const presets = {
             },
         }
     },
+    "clickthebart": () => ({
+        name: "clickthebart",
+        short: "bart",
+        description: "Click the bart",
+        endpoint: "/api/scene",
+        content: {
+            // assets
+            assetscreenshot: "screenshot",
+            assetvideo: "video",
+            // paths
+            pathvideo: "clickthebart.webm",
+            // props
+            propvideo: JSON.stringify({
+                playbackRate: 1,
+                onendedend: true
+            }),
+            // style
+            stylescreenshot: JSON.stringify({ width: "100%", height: "100%" }),
+            stylevideo: JSON.stringify({ width: "100%", height: "100%" }),
+        },
+    }),
     "loopingtherooms": () => {
         const style = { width: "23%", height: "100%", objectFit: "fill" };
         const right = Math.random() > 0.5;
