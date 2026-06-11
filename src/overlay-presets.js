@@ -12,6 +12,16 @@ const presets = {
             path: "21.webm",
         },
     }),
+    "41": () => ({
+        name: "41",
+        short: "41",
+        description: "Unc still got it 😂",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "41.webm",
+        },
+    }),
     "61": () => ({
         name: "61",
         short: "61",
@@ -140,6 +150,16 @@ const presets = {
         content: {
             speed: 1.4,
             path: "puppet.webm",
+        },
+    }),
+    "bsod": () => ({
+        name: "bsod",
+        short: "bsod",
+        description: "your computer has virus",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "bsod.webm",
         },
     }),
     "burger": () => ({
@@ -352,6 +372,36 @@ const presets = {
             path: "hearts.webm",
         },
     }),
+    "holeinmyshoes": () => ({
+        name: "holeinmyshoes",
+        short: "hole",
+        description: "I have a hole in my shoes",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "holeinmyshoes.webm",
+        },
+    }),
+    "pairofshoes": () => ({
+        name: "pairofshoes",
+        short: "shoes",
+        description: "Where's the parachute?",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "pairofshoes.webm",
+        },
+    }),
+    "hush": () => ({
+        name: "hush",
+        short: "hush",
+        description: "It's hard to breathe.. but that's alright 😈",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "hush.webm",
+        },
+    }),
     "jackpot": () => ({
         name: "jackpot",
         short: "jackpot",
@@ -442,6 +492,16 @@ const presets = {
             path: "moneyrain.webm",
         },
     }),
+    "mustard": () => ({
+        name: "mustard",
+        short: "mustard",
+        description: "Then What the fuck is",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "mustard.webm",
+        },
+    }),
     "neighbor": () => ({
         name: "neighbor",
         short: "neighbor",
@@ -502,26 +562,6 @@ const presets = {
             path: "takethat.webm",
         },
     }),
-    "pairofshoes": () => ({
-        name: "pairofshoes",
-        short: "shoes",
-        description: "Where's the parachute?",
-        endpoint: "/api/video",
-        content: {
-            speed: 1,
-            path: "pairofshoes.webm",
-        },
-    }),
-    "holeinmyshoes": () => ({
-        name: "holeinmyshoes",
-        short: "hole",
-        description: "I have a hole in my shoes",
-        endpoint: "/api/video",
-        content: {
-            speed: 1,
-            path: "holeinmyshoes.webm",
-        },
-    }),
     "plane": () => ({
         name: "plane",
         short: "plane",
@@ -530,6 +570,16 @@ const presets = {
         content: {
             speed: 1.5,
             path: "plane2.webm",
+        },
+    }),
+    "pleaserotate": () => ({
+        name: "pleaserotate",
+        short: "pleaserotate",
+        description: "Please Rotate Your Phone",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "pleaserotate.webm",
         },
     }),
     "popper": () => ({
