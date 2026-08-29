@@ -762,6 +762,16 @@ const presets = {
             path: "wspeed.webm",
         },
     }),
+    "yarayara": () => ({
+        name: "yarayara",
+        short: "yarayara",
+        description: "Aura moment 😈",
+        endpoint: "/api/video",
+        content: {
+            speed: 1,
+            path: "yarayara.webm",
+        },
+    }),
 
     // more content
     "scream": () => ({
